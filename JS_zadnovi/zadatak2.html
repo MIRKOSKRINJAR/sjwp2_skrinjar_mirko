@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zadatak 2 – Reakcija na tipkovnicu</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 60px; }
+  input { font-size: 20px; padding: 8px; width: 280px; }
+  #poruka { font-size: 24px; color: #27ae60; height: 32px; margin-top: 20px; }
+  #tipka { font-size: 18px; margin-top: 10px; }
+  #tipka span { font-weight: bold; }
+</style>
+</head>
+<body>
+  <h1>Reakcija na tipkovnicu</h1>
+  <input type="text" id="polje" placeholder="Upiši nešto...">
+  <div id="poruka"></div>
+  <div id="tipka">Pritisnuta tipka: <span id="nazivTipke">–</span></div>
+
+<script>
+  const polje = document.getElementById('polje');
+  const poruka = document.getElementById('poruka');
+  const nazivTipke = document.getElementById('nazivTipke');
+
+  document.addEventListener('keydown', function (event) {
+    if (document.activeElement !== polje) {
+      return;
+    }
+
+    nazivTipke.textContent = event.key === ' ' ? 'Space' : event.key;
+
+    if (event.key === 'Enter') {
+      poruka.textContent = 'Potvrđeno';
+    } else if (event.key === 'Escape') {
+      polje.value = '';
+      poruka.textContent = '';
+    }
+  });
+</script>
+</body>
+</html>

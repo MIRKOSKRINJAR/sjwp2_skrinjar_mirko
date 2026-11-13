@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zadatak 1 – Brojač klikova</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 60px; }
+  #broj { font-size: 72px; margin: 20px; }
+  button { font-size: 24px; width: 70px; height: 50px; margin: 5px; cursor: pointer; }
+  #poruka { color: #c0392b; font-weight: bold; height: 24px; }
+</style>
+</head>
+<body>
+  <h1>Brojač klikova</h1>
+  <div id="broj">0</div>
+  <div>
+    <button id="minus">−</button>
+    <button id="reset">Reset</button>
+    <button id="plus">+</button>
+  </div>
+  <p id="poruka"></p>
+
+<script>
+  let broj = 0;
+  const prikaz = document.getElementById('broj');
+  const poruka = document.getElementById('poruka');
+
+  function osvjezi() {
+    prikaz.textContent = broj;
+    poruka.textContent = broj < 0 ? 'Broj je negativan!' : '';
+  }
+
+  document.getElementById('plus').addEventListener('click', function () {
+    broj++;
+    osvjezi();
+  });
+
+  document.getElementById('minus').addEventListener('click', function () {
+    broj--;
+    osvjezi();
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    broj = 0;
+    osvjezi();
+  });
+
+  osvjezi();
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zadatak 7 – Pogodi broj</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 60px; }
+  input, button { font-size: 20px; padding: 8px; margin: 4px; }
+  input { width: 120px; }
+  #poruka { font-size: 24px; margin-top: 24px; height: 34px; }
+  #pokusaji { font-size: 18px; margin-top: 10px; }
+  .pobjeda { color: #27ae60; font-weight: bold; }
+</style>
+</head>
+<body>
+  <h1>Pogodi broj (1–100)</h1>
+  <input type="number" id="pokusaj" min="1" max="100" placeholder="1–100">
+  <button id="provjeri">Provjeri</button>
+  <button id="novaIgra">Nova igra</button>
+  <div id="poruka"></div>
+  <div id="pokusaji">Broj pokušaja: 0</div>
+
+<script>
+  let zamisljeniBroj;
+  let brojPokusaja;
+  let kraj;
+
+  const polje = document.getElementById('pokusaj');
+  const poruka = document.getElementById('poruka');
+  const pokusaji = document.getElementById('pokusaji');
+  const gumbProvjeri = document.getElementById('provjeri');
+
+  function novaIgra() {
+    zamisljeniBroj = Math.floor(Math.random() * 100) + 1;
+    brojPokusaja = 0;
+    kraj = false;
+    polje.value = '';
+    polje.disabled = false;
+    gumbProvjeri.disabled = false;
+    poruka.textContent = '';
+    poruka.classList.remove('pobjeda');
+    pokusaji.textContent = 'Broj pokušaja: 0';
+    polje.focus();
+  }
+
+  function provjeri() {
+    if (kraj) {
+      return;
+    }
+
+    const tekst = polje.value.trim();
+    const broj = Number(tekst);
+
+    if (tekst === '' || !Number.isInteger(broj) || broj < 1 || broj > 100) {
+      poruka.textContent = 'Upiši cijeli broj od 1 do 100.';
+      return;
+    }
+
+    brojPokusaja++;
+    pokusaji.textContent = 'Broj pokušaja: ' + brojPokusaja;
+
+    if (broj === zamisljeniBroj) {
+      poruka.textContent = 'Točno! Pogodio si u ' + brojPokusaja + '. pokušaju.';
+      poruka.classList.add('pobjeda');
+      kraj = true;
+      polje.disabled = true;
+      gumbProvjeri.disabled = true;
+    } else if (zamisljeniBroj > broj) {
+      poruka.textContent = 'Zamišljeni broj je VEĆI od ' + broj + '.';
+    } else {
+      poruka.textContent = 'Zamišljeni broj je MANJI od ' + broj + '.';
+    }
+
+    polje.value = '';
+    polje.focus();
+  }
+
+  gumbProvjeri.addEventListener('click', provjeri);
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') {
+      provjeri();
+    }
+  });
+
+  document.getElementById('novaIgra').addEventListener('click', novaIgra);
+
+  novaIgra();
+</script>
+</body>
+</html>

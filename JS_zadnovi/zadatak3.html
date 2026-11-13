@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zadatak 3 – Kalkulator s callback funkcijom</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 60px; }
+  input, select, button { font-size: 18px; padding: 8px; margin: 4px; }
+  input { width: 110px; }
+  #rezultat { font-size: 26px; margin-top: 24px; height: 36px; }
+  .greska { color: #c0392b; }
+</style>
+</head>
+<body>
+  <h1>Kalkulator</h1>
+  <div>
+    <input type="number" id="a" placeholder="Broj a" step="any">
+    <select id="operacija">
+      <option value="zbroji">+</option>
+      <option value="oduzmi">−</option>
+      <option value="pomnozi">×</option>
+      <option value="podijeli">÷</option>
+    </select>
+    <input type="number" id="b" placeholder="Broj b" step="any">
+    <button id="izracunaj">Izračunaj</button>
+  </div>
+  <div id="rezultat"></div>
+
+<script>
+  function zbroji(a, b) { return a + b; }
+  function oduzmi(a, b) { return a - b; }
+  function pomnozi(a, b) { return a * b; }
+  function podijeli(a, b) {
+    if (b === 0) {
+      throw new Error('Dijeljenje s nulom nije moguće!');
+    }
+    return a / b;
+  }
+
+  function izvrsi(a, b, operacija) {
+    return operacija(a, b);
+  }
+
+  const operacije = {
+    zbroji: zbroji,      
+    oduzmi: oduzmi,
+    pomnozi: pomnozi,
+    podijeli: podijeli
+  };
+
+  const rezultat = document.getElementById('rezultat');
+
+  document.getElementById('izracunaj').addEventListener('click', function () {
+    const aTekst = document.getElementById('a').value.trim();
+    const bTekst = document.getElementById('b').value.trim();
+    const a = Number(aTekst);
+    const b = Number(bTekst);
+
+    rezultat.classList.remove('greska');
+
+    if (aTekst === '' || bTekst === '' || isNaN(a) || isNaN(b)) {
+      rezultat.textContent = 'Neispravan unos – upiši dva broja.';
+      rezultat.classList.add('greska');
+      return;
+    }
+
+    const odabrana = operacije[document.getElementById('operacija').value];
+
+    try {
+      const rez = izvrsi(a, b, odabrana);
+      rezultat.textContent = 'Rezultat: ' + rez;
+    } catch (greska) {
+      rezultat.textContent = greska.message;
+      rezultat.classList.add('greska');
+    }
+  });
+</script>
+</body>
+</html>

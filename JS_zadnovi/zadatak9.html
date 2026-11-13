@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zadatak 9 – Upravljanje objektima tipkovnicom</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 30px; }
+  #prostor {
+    position: relative; width: 400px; height: 300px; margin: 20px auto;
+    border: 3px solid #333; background: #f7f7f7;
+  }
+  #igrac { position: absolute; width: 30px; height: 30px; }
+  button { font-size: 16px; padding: 8px 16px; }
+  #info { margin-top: 10px; color: #555; }
+</style>
+</head>
+<body>
+  <h1>Upravljanje tipkovnicom</h1>
+  <p>Strelice ili WASD pomiču kvadrat.</p>
+  <div id="prostor"><div id="igrac"></div></div>
+  <button id="reset">Resetiraj</button>
+  <div id="info"></div>
+
+<script>
+  const prostor = document.getElementById('prostor');
+  const element = document.getElementById('igrac');
+
+  const SIRINA_PROSTORA = prostor.clientWidth;
+  const VISINA_PROSTORA = prostor.clientHeight;
+  const VELICINA = 30;
+
+  const Igrac = {
+    x: 185,
+    y: 135,
+    brzina: 10,
+    boja: '#e67e22',
+
+    pomakniLijevo: function () {
+      this.x = Math.max(0, this.x - this.brzina);
+      this.crtaj();
+    },
+
+    pomakniDesno: function () {
+      this.x = Math.min(SIRINA_PROSTORA - VELICINA, this.x + this.brzina);
+      this.crtaj();
+    },
+
+    pomakniGore: function () {
+      this.y = Math.max(0, this.y - this.brzina);
+      this.crtaj();
+    },
+
+    pomakniDolje: function () {
+      this.y = Math.min(VISINA_PROSTORA - VELICINA, this.y + this.brzina);
+      this.crtaj();
+    },
+
+    resetiraj: function () {
+      this.x = 185;
+      this.y = 135;
+      this.crtaj();
+    },
+
+    crtaj: function () {
+      element.style.left = this.x + 'px';
+      element.style.top = this.y + 'px';
+      element.style.background = this.boja;
+      document.getElementById('info').textContent = 'x: ' + this.x + ', y: ' + this.y;
+    }
+  };
+
+  document.addEventListener('keydown', function (event) {
+    const tipka = event.key.toLowerCase();
+
+    if (tipka === 'arrowleft' || tipka === 'a') {
+      Igrac.pomakniLijevo();
+    } else if (tipka === 'arrowright' || tipka === 'd') {
+      Igrac.pomakniDesno();
+    } else if (tipka === 'arrowup' || tipka === 'w') {
+      Igrac.pomakniGore();
+    } else if (tipka === 'arrowdown' || tipka === 's') {
+      Igrac.pomakniDolje();
+    } else {
+      return;
+    }
+    event.preventDefault(); 
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    Igrac.resetiraj();
+  });
+
+  Igrac.crtaj();
+</script>
+</body>
+</html>

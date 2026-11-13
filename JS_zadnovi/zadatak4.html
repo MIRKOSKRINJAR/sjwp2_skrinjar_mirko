@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zadatak 4 – Popis proizvoda</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 0 16px; }
+  .gumbi { margin-bottom: 16px; }
+  button { padding: 8px 14px; margin: 3px; font-size: 15px; cursor: pointer; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  th { background: #f0f0f0; }
+  #nazivi { margin-top: 20px; padding: 10px; background: #eef6ff; }
+</style>
+</head>
+<body>
+  <h1>Popis proizvoda</h1>
+  <div class="gumbi" id="gumbi">
+    <button id="svi">Svi proizvodi</button>
+    <button id="skuplji">Skuplji od 50 €</button>
+  </div>
+  <div class="gumbi" id="kategorije"></div>
+
+  <table>
+    <thead>
+      <tr><th>Naziv</th><th>Cijena</th><th>Kategorija</th><th>Zalihe</th></tr>
+    </thead>
+    <tbody id="tijelo"></tbody>
+  </table>
+
+  <div id="nazivi"></div>
+
+<script>
+  const proizvodi = [
+    { naziv: 'Laptop',          cijena: 799.99, kategorija: 'Elektronika', stanjeZalihe: 5 },
+    { naziv: 'Slušalice',       cijena: 49.90,  kategorija: 'Elektronika', stanjeZalihe: 20 },
+    { naziv: 'Majica',          cijena: 19.99,  kategorija: 'Odjeća',      stanjeZalihe: 50 },
+    { naziv: 'Jakna',           cijena: 89.00,  kategorija: 'Odjeća',      stanjeZalihe: 12 },
+    { naziv: 'Roman',           cijena: 14.50,  kategorija: 'Knjige',      stanjeZalihe: 30 },
+    { naziv: 'Enciklopedija',   cijena: 65.00,  kategorija: 'Knjige',      stanjeZalihe: 7 },
+    { naziv: 'Miš',             cijena: 25.00,  kategorija: 'Elektronika', stanjeZalihe: 0 }
+  ];
+
+  const tijelo = document.getElementById('tijelo');
+
+  function prikazi(lista) {
+    tijelo.innerHTML = '';
+    lista.forEach(function (p) {
+      const red = document.createElement('tr');
+      red.innerHTML =
+        '<td>' + p.naziv + '</td>' +
+        '<td>' + p.cijena.toFixed(2) + ' €</td>' +
+        '<td>' + p.kategorija + '</td>' +
+        '<td>' + p.stanjeZalihe + '</td>';
+      tijelo.appendChild(red);
+    });
+  }
+
+
+  const nazivi = proizvodi.map(function (p) { return p.naziv; });
+  document.getElementById('nazivi').textContent = 'Nazivi proizvoda: ' + nazivi.join(', ');
+
+  document.getElementById('svi').addEventListener('click', function () {
+    prikazi(proizvodi);
+  });
+
+
+  document.getElementById('skuplji').addEventListener('click', function () {
+    prikazi(proizvodi.filter(function (p) { return p.cijena > 50; }));
+  });
+
+
+  const kategorije = [];
+  proizvodi.forEach(function (p) {
+    if (!kategorije.includes(p.kategorija)) {
+      kategorije.push(p.kategorija);
+    }
+  });
+
+  const kontejner = document.getElementById('kategorije');
+  kategorije.forEach(function (kat) {
+    const gumb = document.createElement('button');
+    gumb.textContent = kat;
+    gumb.addEventListener('click', function () {
+      prikazi(proizvodi.filter(function (p) { return p.kategorija === kat; }));
+    });
+    kontejner.appendChild(gumb);
+  });
+
+
+  prikazi(proizvodi);
+</script>
+</body>
+</html>
