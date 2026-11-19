@@ -1,109 +1,164 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zadatak 5 – Objekt semafor</title>
-<style>
-  body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
-  #semafor { display: inline-block; background: #222; padding: 14px; border-radius: 14px; }
-  .svjetlo { width: 80px; height: 80px; border-radius: 50%; background: #444; margin: 10px; transition: background 0.2s; }
-  .svjetlo.crvena.aktivno { background: #e74c3c; }
-  .svjetlo.zuta.aktivno { background: #f1c40f; }
-  .svjetlo.zelena.aktivno { background: #2ecc71; }
-  button { padding: 8px 14px; margin: 4px; font-size: 16px; cursor: pointer; }
-  #stanje { margin-top: 16px; font-size: 18px; }
-  #poruka { color: #c0392b; height: 22px; }
-</style>
-</head>
-<body>
-  <h1>Semafor</h1>
-  <div id="semafor">
-    <div class="svjetlo crvena" id="svjetloCrvena"></div>
-    <div class="svjetlo zuta" id="svjetloZuta"></div>
-    <div class="svjetlo zelena" id="svjetloZelena"></div>
-  </div>
-
-  <div>
-    <button id="btnCrvena">Crvena</button>
-    <button id="btnZuta">Žuta</button>
-    <button id="btnZelena">Zelena</button>
-  </div>
-  <div>
-    <button id="btnUkljuci">Uključi</button>
-    <button id="btnIskljuci">Isključi</button>
-  </div>
-  <div id="stanje"></div>
-  <div id="poruka"></div>
-
-<script>
-  const semafor = {
-    boja: 'crvena',
-    trajanje: 5,
-    ukljucen: false,
-
-    promijeniBoju: function (novaBoja) {
-      if (!this.ukljucen) {
-        return false;
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zadatak 5 – Objekt semafor</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 40px;
       }
-      this.boja = novaBoja;
-      return true;
-    },
+      #semafor {
+        display: inline-block;
+        background: #222;
+        padding: 14px;
+        border-radius: 14px;
+      }
+      .svjetlo {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: #444;
+        margin: 10px;
+        transition: background 0.2s;
+      }
+      .svjetlo.crvena.aktivno {
+        background: #e74c3c;
+      }
+      .svjetlo.zuta.aktivno {
+        background: #f1c40f;
+      }
+      .svjetlo.zelena.aktivno {
+        background: #2ecc71;
+      }
+      button {
+        padding: 8px 14px;
+        margin: 4px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      #stanje {
+        margin-top: 16px;
+        font-size: 18px;
+      }
+      #poruka {
+        color: #c0392b;
+        height: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Semafor</h1>
+    <div id="semafor">
+      <div class="svjetlo crvena" id="svjetloCrvena"></div>
+      <div class="svjetlo zuta" id="svjetloZuta"></div>
+      <div class="svjetlo zelena" id="svjetloZelena"></div>
+    </div>
 
-    ukljuci: function () {
-      this.ukljucen = true;
-    },
+    <div>
+      <button id="btnCrvena">Crvena</button>
+      <button id="btnZuta">Žuta</button>
+      <button id="btnZelena">Zelena</button>
+    </div>
+    <div>
+      <button id="btnUkljuci">Uključi</button>
+      <button id="btnIskljuci">Isključi</button>
+    </div>
+    <div id="stanje"></div>
+    <div id="poruka"></div>
 
-    iskljuci: function () {
-      this.ukljucen = false;
-    },
+    <script>
+      const semafor = {
+        boja: "crvena",
+        trajanje: 5,
+        ukljucen: false,
 
-    prikaziStanje: function () {
-      return 'Semafor je ' + (this.ukljucen ? 'uključen' : 'isključen') +
-             ' | boja: ' + this.boja +
-             ' | trajanje: ' + this.trajanje + ' s';
-    }
-  };
+        promijeniBoju: function (novaBoja) {
+          if (!this.ukljucen) {
+            return false;
+          }
+          this.boja = novaBoja;
+          return true;
+        },
 
-  const svjetla = {
-    crvena: document.getElementById('svjetloCrvena'),
-    zuta: document.getElementById('svjetloZuta'),
-    zelena: document.getElementById('svjetloZelena')
-  };
-  const stanje = document.getElementById('stanje');
-  const poruka = document.getElementById('poruka');
+        ukljuci: function () {
+          this.ukljucen = true;
+        },
 
-  function osvjezi() {
-    Object.keys(svjetla).forEach(function (kljuc) {
-      const aktivno = semafor.ukljucen && semafor.boja === kljuc;
-      svjetla[kljuc].classList.toggle('aktivno', aktivno);
-    });
-    stanje.textContent = semafor.prikaziStanje();
-  }
+        iskljuci: function () {
+          this.ukljucen = false;
+        },
 
-  function postaviBoju(boja) {
-    const uspjeh = semafor.promijeniBoju(boja);
-    poruka.textContent = uspjeh ? '' : 'Semafor je isključen – prvo ga uključi.';
-    osvjezi();
-  }
+        prikaziStanje: function () {
+          return (
+            "Semafor je " +
+            (this.ukljucen ? "uključen" : "isključen") +
+            " | boja: " +
+            this.boja +
+            " | trajanje: " +
+            this.trajanje +
+            " s"
+          );
+        },
+      };
 
-  document.getElementById('btnCrvena').addEventListener('click', function () { postaviBoju('crvena'); });
-  document.getElementById('btnZuta').addEventListener('click', function () { postaviBoju('zuta'); });
-  document.getElementById('btnZelena').addEventListener('click', function () { postaviBoju('zelena'); });
+      const svjetla = {
+        crvena: document.getElementById("svjetloCrvena"),
+        zuta: document.getElementById("svjetloZuta"),
+        zelena: document.getElementById("svjetloZelena"),
+      };
+      const stanje = document.getElementById("stanje");
+      const poruka = document.getElementById("poruka");
 
-  document.getElementById('btnUkljuci').addEventListener('click', function () {
-    semafor.ukljuci();
-    poruka.textContent = '';
-    osvjezi();
-  });
+      function osvjezi() {
+        Object.keys(svjetla).forEach(function (kljuc) {
+          const aktivno = semafor.ukljucen && semafor.boja === kljuc;
+          svjetla[kljuc].classList.toggle("aktivno", aktivno);
+        });
+        stanje.textContent = semafor.prikaziStanje();
+      }
 
-  document.getElementById('btnIskljuci').addEventListener('click', function () {
-    semafor.iskljuci();
-    poruka.textContent = '';
-    osvjezi();
-  });
+      function postaviBoju(boja) {
+        const uspjeh = semafor.promijeniBoju(boja);
+        poruka.textContent = uspjeh
+          ? ""
+          : "Semafor je isključen – prvo ga uključi.";
+        osvjezi();
+      }
 
-  osvjezi();
-</script>
-</body>
+      document
+        .getElementById("btnCrvena")
+        .addEventListener("click", function () {
+          postaviBoju("crvena");
+        });
+      document.getElementById("btnZuta").addEventListener("click", function () {
+        postaviBoju("zuta");
+      });
+      document
+        .getElementById("btnZelena")
+        .addEventListener("click", function () {
+          postaviBoju("zelena");
+        });
+
+      document
+        .getElementById("btnUkljuci")
+        .addEventListener("click", function () {
+          semafor.ukljuci();
+          poruka.textContent = "";
+          osvjezi();
+        });
+
+      document
+        .getElementById("btnIskljuci")
+        .addEventListener("click", function () {
+          semafor.iskljuci();
+          poruka.textContent = "";
+          osvjezi();
+        });
+
+      osvjezi();
+    </script>
+  </body>
 </html>
