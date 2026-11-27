@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAD1</title>
+    <style>
+        .naslov{
+            margin-left: 750px;
+        }
+        .gumb{
+            margin-left: 780px;
+            height: 150px;
+            width: 250px;
+            border-radius: 10%;
+        }
+        body{
+            background-color: blue;
+        }
+    </style>
+</head>
+<body>
+    <h1>Zad 1</h1>
+    <h2 class="naslov">BACKGROUND CHANGER</h2>
+    <button class = "gumb">Promjeni background</button>
+    <script>
+        let bod = document.querySelector("body")
+        let button = document.querySelector("button")
+        button.onclick=function(){
+            if(bod.style.backgroundColor != "red"){
+                bod.style.backgroundColor = "red";
+            }
+            else{
+                bod.style.backgroundColor = "blue";
+            }
+
+        }
+    </script>
+</body>
+</html>

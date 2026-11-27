@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h2{
+            margin-left: 750px;
+        }
+    </style>
+</head>
+<body>
+    <h1>ZAD 3</h1>
+    <h2>BROJAC</h2>
+    <p></p>
+    <button class="plus">+</button>
+    <button class="minus">-</button>
+    <script>
+        let broj = 0;
+        let ispis = document.querySelector("p");
+        let plus = document.querySelector(".plus");
+        let minus = document.querySelector(".minus");
+        plus.addEventListener("click", function(){
+            broj++
+            ispis.textContent = "" + broj;
+        })
+        minus.addEventListener("click",function(){
+            broj--;
+            ispis.textContent = "" + broj;
+        })
+
+    </script>
+</body>
+</html>

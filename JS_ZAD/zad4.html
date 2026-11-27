@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h2{
+            margin-left: 750px;
+        }
+    </style>
+</head>
+<body>
+    <h1>ZAD 4</h1>
+    <h2>TO DO LIST</h2>
+    <input type="text" placeholder="Unesite aktivnost">
+    <button>ADD ITEM</button>
+    <ul></ul>
+    <script>
+        let btn = document.querySelector("button");
+        let input = document.querySelector("input");
+        let list = document.querySelector("ul");
+        btn.onclick=function(){
+            list.innerHTML += "<li>" + input.value + "</li>"
+            input.value = "";
+        }
+    </script>
+</body>
+</html>

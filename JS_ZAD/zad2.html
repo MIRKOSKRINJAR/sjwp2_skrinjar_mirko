@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h2{
+            margin-left: 750px;
+        }
+        input{
+            margin-left: 770px;
+        }
+        p{
+            margin-left: 770px;
+        }
+    </style>
+</head>
+<body>
+    <h1>ZAD 2</h1>
+    <h2>LETTER COUNTER</h2>
+    <input type="text" placeholder="Unesite neku rijec">
+    <p>Broj slova je </p>
+    <script>
+        let brojac = document.querySelector("input");
+        let poruka = document.querySelector("p");
+        brojac.addEventListener("input",function(){
+            poruka.textContent = "Broj slova je " + brojac.value.length;
+        })
+    </script>
+</body>
+</html>
